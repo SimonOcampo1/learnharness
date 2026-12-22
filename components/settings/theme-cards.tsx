@@ -125,7 +125,7 @@ export function ThemeCards({
 
 	return (
 		<div data-testid="row-theme" className="flex flex-col gap-3 py-1">
-			<div className="flex items-end justify-between gap-4">
+			<div className="flex items-end justify-between gap-4 max-md:flex-col max-md:items-start">
 				<span className="min-w-0">
 					<span className="block font-prose text-(length:--lh-prose-size)">Theme</span>
 					<span data-testid="theme-hint" className="block text-xs text-muted-foreground/70">
@@ -142,7 +142,7 @@ export function ThemeCards({
 					Export JSON
 				</button>
 			</div>
-			<div className="grid grid-cols-3 gap-3">
+			<div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
 				{themes.map((theme) => {
 					const selected = theme.id === active.id;
 					return (

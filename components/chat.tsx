@@ -2226,7 +2226,7 @@ export function Chat({
 								)}
 							>
 								<WaypointsIcon className="size-3.5 text-primary" aria-hidden />
-								Plan
+								<span className="max-md:sr-only">Plan</span>
 							</button>
 						</Hint>
 					)}

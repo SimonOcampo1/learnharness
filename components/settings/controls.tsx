@@ -29,7 +29,7 @@ export function SettingsSection({
 	testid?: string;
 }) {
 	return (
-		<section data-testid={testid} className="px-6 py-5">
+		<section data-testid={testid} className="px-6 py-5 max-md:px-4">
 			<h2 className="text-sm uppercase tracking-widest text-foreground">{title}</h2>
 			{hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
 			<div className="mt-4 flex flex-col gap-3">{children}</div>
@@ -74,8 +74,8 @@ export function SettingsRow({
 	dimmed?: boolean;
 }) {
 	return (
-		<div data-testid={testid} className={cn("flex items-center justify-between gap-4 py-1", dimmed && "opacity-40")}>
-			<span className="min-w-0">
+		<div data-testid={testid} className={cn("flex items-center justify-between gap-4 py-1 max-md:flex-wrap max-md:gap-y-2", dimmed && "opacity-40")}>
+			<span className="min-w-0 max-md:flex-[1_1_10.5rem]">
 				<span className="block font-prose text-(length:--lh-prose-size)">{label}</span>
 				{hint && <span className="block text-xs text-muted-foreground/70">{hint}</span>}
 			</span>
@@ -116,11 +116,11 @@ export function SettingsSegmentedControl<T extends string>({ label, options, val
 	testidPrefix?: string;
 	onChange: (value: T) => void;
 }) {
-	return <div role="radiogroup" aria-label={label} className="flex rounded-lg border border-border/60 bg-muted/30 p-0.5">
+	return <div role="radiogroup" aria-label={label} className="flex rounded-lg max-md:max-w-full border border-border/60 bg-muted/30 p-0.5">
 		{options.map(option => <button key={option.value} type="button" role="radio" aria-checked={option.value === value}
 			data-testid={testidPrefix ? `${testidPrefix}-${option.value}` : undefined} data-option-value={option.value}
 			disabled={disabled || option.disabled} onClick={() => onChange(option.value)}
-			className={cn("h-8 rounded-md px-3 text-sm font-medium transition-colors",
+			className={cn("h-8 rounded-md px-3 max-md:h-auto max-md:min-h-8 max-md:px-2 text-sm font-medium transition-colors",
 				option.value === value ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>
 			{option.label}
 		</button>)}

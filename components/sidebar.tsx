@@ -66,6 +66,10 @@ import { FilePathDropZone } from "@/components/file-path-drop-zone";
 import type { DesktopUIPreferences } from "@/components/ui-preferences";
 export const SIDEBAR_AUTOCLOSE = 928;
 
+/** Phone browsers (Tailwind's max-md): the sidebar overlays the page as a
+ *  drawer. It starts closed and never touches the persisted preference. */
+export const PHONE_QUERY = "(max-width: 767.98px)";
+
 // Module scope, guarded for SSR (the server has no navigator).
 const IS_ELECTRON = typeof navigator !== "undefined" && navigator.userAgent.includes("Electron");
 
@@ -134,6 +138,20 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 	const [open, setOpen] = useState(false);
 	const [narrow, setNarrow] = useState(false);
 	const [mounted, setMounted] = useState(false);
+	const [phone, setPhone] = useState(false);
+	const [drawer, setDrawer] = useState(false);
+	const pathname = usePathname();
+
+	useEffect(() => {
+		if (IS_ELECTRON) return; // desktop windows keep their own narrow behavior
+		const media = window.matchMedia?.(PHONE_QUERY);
+		if (!media) return;
+		const apply = () => { setPhone(media.matches); setDrawer(false); };
+		apply();
+		media.addEventListener("change", apply);
+		return () => media.removeEventListener("change", apply);
+	}, []);
+	useEffect(() => setDrawer(false), [pathname]);
 
 	useEffect(() => {
 		// Electron shell detection (merged chrome, 2026-09-17): keys the
@@ -176,6 +194,10 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 	}, []);
 
 	const toggle = useCallback(() => {
+		if (phone) {
+			setDrawer((v) => !v);
+			return;
+		}
 		// Opening while narrow (auto-closed, or the user's own closed-at-
 		// narrow): ask the shell to widen to the threshold — the resize
 		// listener flips `narrow` and the sidebar appears. The preference
@@ -191,7 +213,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 			localStorage.setItem(STORAGE_KEY, v ? "0" : "1");
 			return !v;
 		});
-	}, [narrow, open]);
+	}, [narrow, open, phone]);
 
 	// ⌘B: the global shortcut dispatches kbdEventForAction("toggle-sidebar")
 	// and the context answers on exactly that name — the shared spelling
@@ -207,7 +229,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 	}, [toggle]);
 
 	return (
-		<SidebarContext.Provider value={{ open: open && !narrow, requestedOpen: open, toggle }}>
+		<SidebarContext.Provider value={{ open: phone ? drawer : open && !narrow, requestedOpen: open, toggle }}>
 			{/* transitions gated on mount: no slide-in flash on page load */}
 			<div className={cn("flex h-dvh", mounted && "[&_.sidebar-motion]:transition-[width,margin,opacity]")}>{children}</div>
 		</SidebarContext.Provider>
@@ -837,9 +859,22 @@ function SessionsSidebar() {
 	});
 
 	return (
+		<>
+		<div
+			aria-hidden="true"
+			data-testid="sidebar-backdrop"
+			className={cn("fixed inset-0 z-30 bg-black/60 transition-opacity duration-200 md:hidden", !open && "pointer-events-none opacity-0")}
+			onClick={() => { if (open) toggle(); }}
+		/>
 		<aside
-			className={cn("sidebar-motion shrink-0 overflow-hidden duration-200", open ? "w-72" : "w-0")}
+			className={cn("sidebar-motion shrink-0 overflow-hidden duration-200 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-30", open ? "w-72" : "w-0")}
 			aria-hidden={!open}
+			onClick={(e) => {
+				// The current session or page does not change the path: still
+				// reveal it. Other navigation closes the drawer by itself.
+				if (open && window.matchMedia?.(PHONE_QUERY).matches && !window.lh &&
+					(e.target as Element).closest("a[href], [data-session-id], [data-testid^='new-session']")) toggle();
+			}}
 		>
 			<div className="flex h-full w-72 flex-col border-r bg-background">
 				{/* LH wordmark — the owner's header; close toggle sits at the edge.
@@ -1206,6 +1241,7 @@ function SessionsSidebar() {
 					onDeleted={onFolderDeleted}
 				/>
 			</aside>
+		</>
 	);
 }
 

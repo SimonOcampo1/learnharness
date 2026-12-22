@@ -1426,3 +1426,21 @@ header:has(> [data-right-panel-reveal]:not([hidden])) > [data-top-bar-flow] {
 	outline: 1px solid var(--border);
 	border-radius: 0.25rem;
 }
+
+/* Phone browsers. The desktop shell keeps its own narrow-window rules. */
+@media (max-width: 767.98px) {
+	html:not(.lh-electron) .lh-right-panel:not([hidden]) {
+		position: fixed;
+		inset: 0;
+		z-index: 20;
+		width: 100%;
+	}
+	html:not(.lh-electron) .lh-right-panel > [data-right-panel-inner] { width: 100% !important; }
+	html:not(.lh-electron) .lh-right-panel > [role="separator"] { display: none; }
+	header [data-plugin-chrome-title] { font-size: 1.25rem; line-height: 1.75rem; }
+}
+
+/* Touch has no hover: controls revealed by it stay visible. */
+@media (hover: none) {
+	.group-hover\/md\:opacity-100, .group-hover\:opacity-100 { opacity: 1; }
+}
