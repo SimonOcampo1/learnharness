@@ -1,0 +1,18 @@
+{
+	"name": "Niche Mastery",
+	"mode": "dark",
+	"colors": {
+		"background": "#0f0a06",
+		"surface": "#19120e",
+		"border": "#372f28",
+		"text": "#efe7d8",
+		"textMuted": "#9d9388",
+		"accent": "#e89f92",
+		"bold": "#f6c3ba",
+		"italic": "#d3c9bb",
+		"code": "#d6b174",
+		"error": "#f47c70",
+		"success": "#6fc884",
+		"warning": "#edbb64"
+	}
+}

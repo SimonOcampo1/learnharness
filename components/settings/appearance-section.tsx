@@ -124,6 +124,7 @@ export const CURATED_FALLBACK_FONTS: readonly string[] = [
 	"Helvetica Neue",
 	"JetBrains Mono",
 	"Menlo",
+	"Newsreader",
 	"Times New Roman",
 	"Trebuchet MS",
 	"Verdana",
