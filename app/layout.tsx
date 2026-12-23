@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Newsreader, Source_Sans_3 } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 import { connection } from "next/server";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -16,7 +16,7 @@ import { readThemeBoot } from "@/src/server";
 const ui = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 const prose = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans3" });
 // Opt-in reading face (Appearance): fetched only once a page renders it.
-const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-newsreader", preload: false });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-hanken", preload: false });
 
 export const metadata: Metadata = {
 	title: "Learning Harness",
@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 	return (
 		<html
 			lang="en"
-			className={`${theme.mode} ${ui.variable} ${prose.variable} ${serif.variable}`}
+			className={`${theme.mode} ${ui.variable} ${prose.variable} ${hanken.variable}`}
 			style={vars as React.CSSProperties}
 			suppressHydrationWarning
 		>

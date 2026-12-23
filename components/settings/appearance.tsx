@@ -75,7 +75,7 @@ export function resolveAppearance(delta: AppearanceSettings | undefined) {
  *  one fills in otherwise. Exported for the font menu and tests. */
 export const BUNDLED_READING_FONTS: Readonly<Record<string, string>> = {
 	"JetBrains Mono": "var(--font-jetbrains)",
-	"Newsreader": "var(--font-newsreader)",
+	"Hanken Grotesk": "var(--font-hanken)",
 };
 
 /** THE mapping: resolved appearance + active theme → the CSS variables to

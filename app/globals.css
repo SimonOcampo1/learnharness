@@ -442,7 +442,12 @@ body {
    font takes it, and CMU (a single 700 face) snaps to its nearest
    available weight — the same rendering it already had. */
 .font-title {
-	font-weight: 900;
+	font-weight: 500;
+}
+
+/* Personal: light reading text. In the base layer, so weight utilities win. */
+@layer base {
+	.lh-prose, .font-prose { font-weight: 300; }
 }
 
 .lh-prose :where(strong, b) {
